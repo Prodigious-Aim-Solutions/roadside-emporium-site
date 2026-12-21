@@ -259,6 +259,15 @@ a:hover {
   margin: -0.5rem 0 1.5rem;
 }
 
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--brand-tan);
+  margin: 1.5rem 0;
+}
+
 .post-content table {
   width: 100%;
   border-collapse: collapse;
