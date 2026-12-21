@@ -16,6 +16,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # roadside-emporium-site#25 — see deploy.yml's identical note:
+          # the sitemap's <lastmod> fallback needs real git history, not
+          # the default shallow (fetch-depth: 1) clone.
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
