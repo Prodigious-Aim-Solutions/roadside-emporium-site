@@ -16,8 +16,7 @@ faqs:
 
 If you've ever driven along a scenic countryside road or a busy highway and noticed a small stand brimming with fresh produce, homemade goods, or handcrafted items, you've likely come across one. These charming, often family-run setups are a staple in many communities, offering locally sourced products directly from farmers and artisans — and they remain popular with shoppers looking for local, organic, and sustainably grown products, even alongside supermarkets and online shopping.
 
-<!-- TODO: replace with a real photo -->
-![A small self-serve roadside stall with an honesty box and baskets of fresh vegetables](/images/blog/what-is-a-roadside-stall/placeholder-honesty-box-stall.jpg)
+![A vendor arranging a hand-written "Organic" price sign among wicker baskets of strawberries, cherries, and blackberries at a roadside stall](/images/blog/what-is-a-roadside-stall/farm-stand-organic-berries.jpg)
 
 ## Defining a Roadside Stall
 

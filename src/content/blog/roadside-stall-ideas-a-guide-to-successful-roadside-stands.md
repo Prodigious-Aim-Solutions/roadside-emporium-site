@@ -18,8 +18,7 @@ Starting a roadside stall can be an exciting and profitable venture. With the ri
 
 **Short on time?** The five easiest and cheapest roadside stall ideas to start with are generally **fresh produce, baked goods, snack items, herbs & microgreens, and jams & preserves** — all of them can usually be started from a home kitchen or garden with minimal equipment. Keep reading for the full list of 20+ ideas, plus pricing, permits, and marketing tips.
 
-<!-- TODO: replace with a real photo -->
-![A simple wooden roadside stand displaying crates of fresh vegetables and a hand-painted price sign](/images/blog/roadside-stall-ideas/placeholder-roadside-stand-overview.jpg)
+![A wooden roadside stand displaying avocados and oranges with a hand-painted price sign](/images/blog/roadside-stall-ideas/placeholder-roadside-stand-overview.jpg)
 
 ## Why Start a Roadside Stall?
 
@@ -224,8 +223,7 @@ If you're setting up in Southwest Nova Scotia specifically — Yarmouth, Digby, 
 
 Your stall should be visually appealing to attract customers. Use bright colors, clear signage, and an organized display to make your products stand out. Consider the overall aesthetics and functionality of your setup.
 
-<!-- TODO: replace with a real photo -->
-![Close-up of a roadside stall's hand-lettered chalkboard sign listing prices for seasonal produce](/images/blog/roadside-stall-ideas/placeholder-signage-example.jpg)
+![Close-up of a roadside stall's hand-lettered chalkboard sign listing the price for bell peppers](/images/blog/roadside-stall-ideas/placeholder-signage-example.jpg)
 
 ### Effective Pricing Strategies
 
