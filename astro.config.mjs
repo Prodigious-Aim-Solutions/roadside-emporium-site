@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 
 // roadside-emporium-site#5 — GH Pages staging serves from a repo-name
 // subpath (https://prodigious-aim-solutions.github.io/roadside-emporium-site/),
@@ -8,6 +9,32 @@ import { defineConfig } from 'astro/config';
 // default, same "staging is the opt-in" precedent knolocal-docs' own
 // config comment documents.
 const isGhPagesStaging = process.env.DEPLOY_TARGET === 'gh-pages';
+const base = isGhPagesStaging ? '/roadside-emporium-site/' : '/';
+
+// Unlike a hand-written internal link in an .astro template (which can
+// read import.meta.env.BASE_URL directly), a root-relative image path
+// written in a blog post's Markdown body (`![alt](/images/...)`) is
+// rendered as a plain <img src="/images/..."> with no base-path
+// awareness at all — on GH Pages staging that 404s, since the asset
+// actually lives under the `/roadside-emporium-site/` subpath. This
+// rehype plugin rewrites any such root-relative <img src> at build time
+// so every post's images (not just newly-added ones) work on both
+// staging and production without each post having to special-case it.
+function rehypeBaseUrlImages() {
+  const baseWithoutTrailingSlash = base.replace(/\/$/, '');
+  return (tree) => {
+    const visit = (node) => {
+      if (node.type === 'element' && node.tagName === 'img' && typeof node.properties?.src === 'string') {
+        const src = node.properties.src;
+        if (src.startsWith('/') && !src.startsWith(base) && src !== baseWithoutTrailingSlash) {
+          node.properties.src = baseWithoutTrailingSlash + src;
+        }
+      }
+      node.children?.forEach(visit);
+    };
+    visit(tree);
+  };
+}
 
 export default defineConfig({
   site: isGhPagesStaging
@@ -18,5 +45,14 @@ export default defineConfig({
   // (see src/pages/blog/index.astro) would miss a `/` between the repo
   // name and the path (confirmed directly — built as
   // "/roadside-emporium-siteblog/..." without this).
-  base: isGhPagesStaging ? '/roadside-emporium-site/' : '/',
+  base,
+  // Astro 7's default Markdown processor ("Sätteri") doesn't run
+  // remarkPlugins/rehypePlugins at all — they need the classic
+  // remark/rehype `unified` processor from `@astrojs/markdown-remark`
+  // (an official Astro package, installed as a direct dependency)
+  // explicitly selected here. `gfm`/`smartypants` default to `true` in
+  // both processors, so this doesn't change how any existing post renders.
+  markdown: {
+    processor: unified({ rehypePlugins: [rehypeBaseUrlImages] }),
+  },
 });
