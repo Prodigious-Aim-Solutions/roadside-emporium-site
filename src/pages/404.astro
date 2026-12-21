@@ -1,0 +1,26 @@
+---
+// roadside-emporium-site#20 — no custom 404 page existed at all; a broken
+// link fell through to whatever generic error page the host served by
+// default. Astro emits dist/404.html from this file automatically for a
+// static build (this site's default output mode) — GitHub Pages serves
+// that for any unmatched path under the site's own path with no extra
+// workflow config; CloudFront needs a Custom Error Response mapping
+// (403 -> /404.html) configured separately once roadside-emporium-site#6's
+// production infra actually exists (console-only, tracked on that ticket).
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// astro.config.mjs's base differs between GH Pages staging
+// ('/roadside-emporium-site/') and production ('/') — Astro's base config
+// only rewrites asset URLs it generates itself, never a raw string href,
+// so this link needs the same BASE_URL-prefix treatment blog/index.astro
+// already established, or it would 404 against itself on staging.
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Page Not Found | The Roadside Emporium">
+  <div class="page-content not-found">
+    <h1>Page Not Found</h1>
+    <p>We couldn't find the page you were looking for. It may have moved, or the link might just be a bit off.</p>
+    <a class="not-found-home-link" href={base}>Back to Home</a>
+  </div>
+</BaseLayout>
