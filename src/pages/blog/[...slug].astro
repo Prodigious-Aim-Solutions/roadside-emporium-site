@@ -12,13 +12,42 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+// SEO strengthening pass — seoTitle/description are optional per-post
+// overrides for the <title> tag and meta description; a post without
+// them keeps the exact title shape every post already had.
+const pageTitle = post.data.seoTitle ?? `${post.data.title} | The Roadside Emporium`;
+
+// FAQPage JSON-LD, generated from the same faqs frontmatter a post's
+// visible "FAQ" section is written from — keeps the structured data and
+// what a reader actually sees in sync, rather than hand-duplicating the
+// same Q&A text in two places that could drift apart.
+const faqSchema = post.data.faqs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: post.data.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    }
+  : null;
+
+const dateFormat: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
 ---
 
-<BaseLayout title={`${post.data.title} | The Roadside Emporium`}>
+<BaseLayout title={pageTitle} description={post.data.description}>
   <div class="page-content">
     <article class="post-content">
       <h1>{post.data.title}</h1>
+      <p class="post-meta">
+        {post.data.author && <>By {post.data.author} · </>}
+        Published {post.data.date.toLocaleDateString('en-CA', dateFormat)}
+        {post.data.updatedDate && <> · Updated {post.data.updatedDate.toLocaleDateString('en-CA', dateFormat)}</>}
+      </p>
       <Content />
     </article>
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   </div>
 </BaseLayout>

@@ -251,6 +251,14 @@ a:hover {
   margin-top: 0;
 }
 
+/* Byline/published-updated line, SEO strengthening pass — sits directly
+   under the H1, muted like other secondary text (.benefit-item p etc.). */
+.post-meta {
+  color: var(--brand-muted);
+  font-size: 0.9rem;
+  margin: -0.5rem 0 1.5rem;
+}
+
 .post-content table {
   width: 100%;
   border-collapse: collapse;
