@@ -31,6 +31,7 @@
 // ambiguity astro.config.mjs's own DEPLOY_TARGET branching already has,
 // not a new one invented here.
 import '../styles/global.css';
+import { stripBase, withTrailingSlash } from '../../scripts/url-helpers.mjs';
 
 const GA_MEASUREMENT_ID = 'G-PWL36J9WDS';
 const isProdAnalytics = import.meta.env.PROD && process.env.DEPLOY_TARGET !== 'gh-pages';
@@ -41,10 +42,27 @@ interface Props {
   // that doesn't pass one renders with no <meta name="description"> at
   // all, same as every page before this.
   description?: string;
+  // roadside-emporium-site#27 — pages that shouldn't be indexed (the 404
+  // page is the only one that currently exists) pass this instead of
+  // getting a canonical tag, which wouldn't make sense paired with
+  // "don't index me."
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
+
+// roadside-emporium-site#28 — always resolves against the real production
+// origin, regardless of which environment actually built the page. On GH
+// Pages staging this is a deliberate cross-domain canonical rather than a
+// self-referencing one: it tells crawlers the authoritative copy of this
+// content lives on the real domain, as a second line of defense alongside
+// robots.txt's staging-wide Disallow (roadside-emporium-site#27) in case
+// a crawler ever reaches a staging URL directly. Trailing-slash-normalized
+// to match `trailingSlash: 'always'`/`build.format: 'directory'` in
+// astro.config.mjs — the one canonical form for every route here.
+const PRODUCTION_ORIGIN = 'https://theroadsideemporium.com';
+const canonicalUrl = `${PRODUCTION_ORIGIN}${withTrailingSlash(stripBase(Astro.url.pathname, base))}`;
 ---
 
 <!doctype html>
@@ -54,6 +72,7 @@ const base = import.meta.env.BASE_URL;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -79,7 +98,7 @@ const base = import.meta.env.BASE_URL;
     <div class="social-links">
       <a href="https://www.facebook.com/theroadsideemporium"><i class="fab fa-facebook"></i></a>
       <a href="https://www.instagram.com/theroadsideemporium"><i class="fab fa-instagram"></i></a>
-      <a href={`${base}blog`}>Blog</a>
+      <a href={`${base}blog/`}>Blog</a>
     </div>
     <div class="top-section">
       <h1><a href={base}>The Roadside Emporium</a></h1>

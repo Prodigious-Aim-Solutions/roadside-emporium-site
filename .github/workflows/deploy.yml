@@ -26,6 +26,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # roadside-emporium-site#25 — the sitemap's per-page <lastmod>
+          # falls back to each file's last git commit date when a blog
+          # post has no `updatedDate` of its own. The default shallow
+          # clone (fetch-depth: 1) only contains one commit, so `git log`
+          # would report that same single commit's date for every file
+          # regardless of when it was actually last touched — full history
+          # is required for this to be correct.
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4

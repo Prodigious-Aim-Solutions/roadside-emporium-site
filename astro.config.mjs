@@ -1,5 +1,8 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
+import sitemap from '@astrojs/sitemap';
+import { resolveLastmod } from './scripts/sitemap-lastmod.mjs';
+import { stripBase, withTrailingSlash } from './scripts/url-helpers.mjs';
 
 // roadside-emporium-site#5 — GH Pages staging serves from a repo-name
 // subpath (https://prodigious-aim-solutions.github.io/roadside-emporium-site/),
@@ -46,6 +49,15 @@ export default defineConfig({
   // name and the path (confirmed directly — built as
   // "/roadside-emporium-siteblog/..." without this).
   base,
+  // roadside-emporium-site#28 — Search Console was showing `/vendors` and
+  // `/vendors/` as two separately-indexed pages. Astro's default output
+  // (`build.format: 'directory'`, unchanged here) always writes
+  // `<page>/index.html`, so the trailing-slash form is the one real
+  // canonical URL for every route already; this just makes that policy
+  // explicit rather than leaving it as `'ignore'`'s implicit default.
+  // Pairs with BaseLayout.astro's canonical tag and the handful of
+  // internal hrefs that were missing their trailing slash.
+  trailingSlash: 'always',
   // Astro 7's default Markdown processor ("Sätteri") doesn't run
   // remarkPlugins/rehypePlugins at all — they need the classic
   // remark/rehype `unified` processor from `@astrojs/markdown-remark`
@@ -55,4 +67,18 @@ export default defineConfig({
   markdown: {
     processor: unified({ rehypePlugins: [rehypeBaseUrlImages] }),
   },
+  // roadside-emporium-site#25 — official Astro integration, not a
+  // hand-rolled generator; it already knows every static route Astro
+  // actually built (home/vendors/users/blog index/every post) and already
+  // excludes /404 (and /500) on its own (see its own STATUS_CODE_PAGES
+  // handling) — no filter needed for that here.
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const pathname = withTrailingSlash(stripBase(new URL(item.url).pathname, base));
+        const lastmod = resolveLastmod(pathname);
+        return lastmod ? { ...item, lastmod } : item;
+      },
+    }),
+  ],
 });
