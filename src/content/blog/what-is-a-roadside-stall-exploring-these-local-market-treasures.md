@@ -4,7 +4,7 @@ date: 2025-03-03
 updatedDate: 2026-12-21
 seoTitle: "What Is a Roadside Stall? Definition, Types & Examples"
 description: "A roadside stall is a small stand selling produce, baked goods or crafts, often self-serve. See the types, what they sell, and how to find one."
-author: "[AUTHOR: confirm with Jason]"
+author: "Roadside Emporium"
 faqs:
   - question: "What's the difference between a roadside stall and a farm stand?"
     answer: "In everyday use, the terms are largely interchangeable — both describe a small stand selling produce or other goods directly to passing customers. Where people do draw a distinction, 'farm stand' is sometimes used for one located right on a working farm's own property, while 'roadside stall' can describe any small stand along a road, whether or not it sits on farmland."

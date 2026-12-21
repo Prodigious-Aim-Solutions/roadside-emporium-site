@@ -4,7 +4,7 @@ date: 2024-06-12
 updatedDate: 2026-12-21
 seoTitle: "Roadside Stall Ideas: 20+ Things to Sell & How to Start"
 description: "Looking for roadside stall ideas? 20+ products to sell, how to price them, what permits to check, and how to get drivers to stop."
-author: "[AUTHOR: confirm with Jason]"
+author: "Roadside Emporium"
 faqs:
   - question: "Do I need a permit to sell vegetables at the roadside?"
     answer: "Requirements vary by municipality, so check locally before you set up. In Nova Scotia, there's no single provincial business licence — the province's BizPaL tool can generate a custom checklist based on your own municipality and type of stand. Nova Scotia's Food Safety Regulations define \"food establishment\" fairly broadly, so it's worth confirming directly with Nova Scotia Environment and Climate Change or your local municipal office whether a food establishment permit applies to your specific setup, rather than assuming whole, unprocessed produce is automatically exempt."
