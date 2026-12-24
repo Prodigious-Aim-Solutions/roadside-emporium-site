@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "typecheck": "astro check",
     "lint": "eslint .",
+    "test": "node --test infra/cloudfront/viewer-request.test.mjs",
     "deploy": "node scripts/deploy.mjs",
     "migrate:wp": "node scripts/migrate-wp-content.mjs"
   },
