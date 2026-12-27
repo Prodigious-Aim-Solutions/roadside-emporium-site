@@ -32,4 +32,4 @@ cloudfront-functions/
 3. Use the console's Test tab. For `canonical-url`: a `/vendors` request should return a 301 to `/vendors/`, and a `/vendors/` request should come back with the URI rewritten to `/vendors/index.html`.
 4. Publish, and check that the function is associated with the default behavior for the right event (Viewer request for `canonical-url`). If `www.theroadsideemporium.com` is served by a separate distribution, associate it there too.
 
-Deploying these from CI instead of by hand is tracked in its own ticket.
+Deploying these from CI instead of by hand is tracked in roadside-emporium-site#30.
