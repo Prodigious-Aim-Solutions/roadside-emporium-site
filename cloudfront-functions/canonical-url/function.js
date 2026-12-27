@@ -19,16 +19,16 @@
 // /vendors/index.html) because S3 behind Origin Access Control has no
 // "index document" of its own.
 //
-// This file is NOT deployed by deploy.yml. It is pasted into the CloudFront
-// console (Functions -> the distribution's viewer-request function, runtime
-// cloudfront-js-2.0) and published there. See CLAUDE.md, "CloudFront
-// viewer-request function", for the steps. If the distribution already has
-// a viewer-request function, check what it does before replacing it, and
-// carry over anything this file doesn't cover.
+// It replaces the distribution's earlier viewer-request function, which
+// only did the index.html rewrite below, so nothing it did is lost.
+//
+// This file is NOT part of the site build and is NOT deployed by deploy.yml.
+// For now it is pasted into the CloudFront console and published there; see
+// cloudfront-functions/README.md for the steps.
 //
 // Keep it to plain ES2020-ish JavaScript with no imports or exports: that
-// is all the CloudFront Functions runtime accepts. The test file loads it
-// in a Node vm sandbox for the same reason.
+// is all the CloudFront Functions runtime accepts. function.test.mjs loads
+// it in a Node vm sandbox for the same reason.
 
 var CANONICAL_HOST = 'theroadsideemporium.com';
 var REDIRECT_HOSTS = ['www.theroadsideemporium.com'];

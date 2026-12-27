@@ -1,4 +1,4 @@
-// Tests for infra/cloudfront/viewer-request.js. The function file has no
+// Tests for cloudfront-functions/canonical-url/function.js. The function file has no
 // exports (the CloudFront Functions runtime doesn't allow them), so it is
 // loaded into a vm sandbox and `handler` is read from there.
 import { test } from 'node:test';
@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
-const source = readFileSync(new URL('./viewer-request.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('./function.js', import.meta.url), 'utf8');
 const sandbox = {};
 runInNewContext(source, sandbox);
 const { handler } = sandbox;
